@@ -4,6 +4,17 @@ import { Award, Zap, Code, BookOpen, Layers } from 'lucide-react';
 const LeetCodeDashboard = () => {
   const [activeTab, setActiveTab] = useState('twosum');
 
+  // Dynamically calculated stats for correctness
+  const stats = {
+    easy: { solved: 262, label: 'Easy' },
+    medium: { solved: 504, label: 'Medium' },
+    hard: { solved: 156, label: 'Hard' }
+  };
+  const totalSolved = stats.easy.solved + stats.medium.solved + stats.hard.solved;
+  const easyPercent = ((stats.easy.solved / totalSolved) * 100).toFixed(1);
+  const mediumPercent = ((stats.medium.solved / totalSolved) * 100).toFixed(1);
+  const hardPercent = ((stats.hard.solved / totalSolved) * 100).toFixed(1);
+
   // Generate simulated activity contribution grid squares
   const contributionGrid = Array.from({ length: 112 }, (_, i) => {
     const r = Math.random();
@@ -221,11 +232,10 @@ class Solution {
           className="leetcode-layout"
         >
           {/* Left Panel: Statistics and Activity */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0 }}>
             <div 
-              className="glass"
+              className="glass leetcode-card"
               style={{
-                padding: '2rem',
                 border: '1px solid rgba(255, 255, 255, 0.05)',
                 borderRadius: '12px',
                 textAlign: 'left'
@@ -251,7 +261,7 @@ class Solution {
               >
                 <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Total Solved</span>
-                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>922</span>
+                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>{totalSolved}</span>
                 </div>
                 <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Daily Streak</span>
@@ -259,41 +269,37 @@ class Solution {
                     750+ <Zap size={20} fill="currentColor" />
                   </span>
                 </div>
-                {/* <div>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Contest Rating</span>
-                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--neon-cyan)', fontFamily: 'var(--font-heading)' }}>1,535</span>
-                </div> */}
               </div>
 
               {/* Submissions stats meters */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'var(--neon-green)', fontWeight: 600 }}>Easy Problems (262 Solved)</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>28.4%</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.25rem', fontSize: '0.85rem' }}>
+                    <span className="stats-label" style={{ color: 'var(--neon-green)', fontWeight: 600 }}>Easy Problems ({stats.easy.solved} Solved)</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>{easyPercent}%</span>
                   </div>
                   <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '2px' }}>
-                    <div style={{ height: '100%', width: '28.4%', background: 'var(--neon-green)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-green)' }} />
+                    <div style={{ height: '100%', width: `${easyPercent}%`, background: 'var(--neon-green)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-green)' }} />
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'var(--neon-orange)', fontWeight: 600 }}>Medium Problems (503 Solved)</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>54.6%</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.25rem', fontSize: '0.85rem' }}>
+                    <span className="stats-label" style={{ color: 'var(--neon-orange)', fontWeight: 600 }}>Medium Problems ({stats.medium.solved} Solved)</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>{mediumPercent}%</span>
                   </div>
                   <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '2px' }}>
-                    <div style={{ height: '100%', width: '54.6%', background: 'var(--neon-orange)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-orange)' }} />
+                    <div style={{ height: '100%', width: `${mediumPercent}%`, background: 'var(--neon-orange)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-orange)' }} />
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'red', fontWeight: 600 }}>Hard Problems (156 Solved)</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>17%</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.25rem', fontSize: '0.85rem' }}>
+                    <span className="stats-label" style={{ color: 'red', fontWeight: 600 }}>Hard Problems ({stats.hard.solved} Solved)</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>{hardPercent}%</span>
                   </div>
                   <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '2px' }}>
-                    <div style={{ height: '100%', width: '17%', background: 'red', borderRadius: '2px', boxShadow: '0 0 8px red' }} />
+                    <div style={{ height: '100%', width: `${hardPercent}%`, background: 'red', borderRadius: '2px', boxShadow: '0 0 8px red' }} />
                   </div>
                 </div>
               </div>
@@ -303,32 +309,35 @@ class Solution {
                 <h4 style={{ fontSize: '0.85rem', color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem', fontFamily: 'var(--font-heading)' }}>
                   Consistency Grid (Last 16 Weeks)
                 </h4>
-                <div 
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(16, 12px)',
-                    gridTemplateRows: 'repeat(7, 12px)',
-                    gap: '4px',
-                    justifyContent: 'start',
-                    background: '#0d1117',
-                    padding: '12px',
-                    borderRadius: '6px',
-                    border: '1px solid rgba(255,255,255,0.03)'
-                  }}
-                >
-                  {contributionGrid.map((val, idx) => (
-                    <span 
-                      key={idx}
-                      style={{
-                        background: getIntensityColor(val),
-                        borderRadius: '2px',
-                        width: '12px',
-                        height: '12px',
-                        transition: 'var(--transition-fast)'
-                      }}
-                      title={`Activity level: ${val}`}
-                    />
-                  ))}
+                <div style={{ overflowX: 'auto', width: '100%', paddingBottom: '0.25rem' }} className="leetcode-scrollbar">
+                  <div 
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(16, 12px)',
+                      gridTemplateRows: 'repeat(7, 12px)',
+                      gap: '4px',
+                      justifyContent: 'start',
+                      background: '#0d1117',
+                      padding: '12px',
+                      borderRadius: '6px',
+                      border: '1px solid rgba(255,255,255,0.03)',
+                      width: 'max-content'
+                    }}
+                  >
+                    {contributionGrid.map((val, idx) => (
+                      <span 
+                        key={idx}
+                        style={{
+                          background: getIntensityColor(val),
+                          borderRadius: '2px',
+                          width: '12px',
+                          height: '12px',
+                          transition: 'var(--transition-fast)'
+                        }}
+                        title={`Activity level: ${val}`}
+                      />
+                    ))}
+                  </div>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   <span>Less</span>
@@ -344,12 +353,12 @@ class Solution {
 
           {/* Right Panel: Code Snippet Explorer */}
           <div 
-            className="glass"
+            className="glass leetcode-card"
             style={{
-              padding: '2rem',
               border: '1px solid rgba(255, 255, 255, 0.05)',
               borderRadius: '12px',
-              textAlign: 'left'
+              textAlign: 'left',
+              minWidth: 0
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem', color: 'var(--neon-purple)' }}>
@@ -360,7 +369,7 @@ class Solution {
             </div>
 
             {/* Selector Tabs */}
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', overflowX: 'auto', paddingBottom: '0.25rem' }}>
+            <div className="leetcode-tabs leetcode-scrollbar">
               <button 
                 onClick={() => setActiveTab('twosum')} 
                 className={`tab-btn ${activeTab === 'twosum' ? 'active' : ''}`}
@@ -417,20 +426,19 @@ class Solution {
 
               {/* Code Pre Block */}
               <div 
+                className="leetcode-code-container leetcode-scrollbar"
                 style={{
                   background: 'rgba(0, 0, 0, 0.4)',
                   border: '1px solid rgba(255, 255, 255, 0.05)',
                   borderRadius: '6px',
-                  padding: '1.25rem',
                   overflowX: 'auto',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.85rem',
                   color: '#e6edf3',
                   lineHeight: '1.5',
                   maxHeight: '260px'
                 }}
               >
-                <pre>{codeSnippets[activeTab].code}</pre>
+                <pre style={{ margin: 0 }}>{codeSnippets[activeTab].code}</pre>
               </div>
             </div>
           </div>
@@ -438,6 +446,34 @@ class Solution {
       </div>
 
       <style>{`
+        .leetcode-card {
+          padding: 1.25rem;
+        }
+        .leetcode-tabs {
+          display: flex;
+          gap: 0.5rem;
+          margin-bottom: 1.25rem;
+          overflow-x: auto;
+          padding-bottom: 0.5rem;
+          -webkit-overflow-scrolling: touch;
+        }
+        .leetcode-code-container {
+          padding: 1rem;
+          font-size: 0.8rem;
+        }
+        .leetcode-scrollbar::-webkit-scrollbar {
+          height: 4px;
+        }
+        .leetcode-scrollbar::-webkit-scrollbar-track {
+          background: rgba(255, 255, 255, 0.01);
+        }
+        .leetcode-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 2px;
+        }
+        .leetcode-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: var(--neon-cyan);
+        }
         .tab-btn {
           background: rgba(255, 255, 255, 0.02);
           border: 1px solid rgba(255, 255, 255, 0.08);
@@ -461,7 +497,22 @@ class Solution {
           background: rgba(189, 0, 255, 0.05);
           box-shadow: 0 0 10px rgba(189, 0, 255, 0.1);
         }
+        .leetcode-layout > div {
+          min-width: 0;
+        }
+        @media (max-width: 480px) {
+          .stats-label {
+            font-size: 0.8rem;
+          }
+        }
         @media (min-width: 768px) {
+          .leetcode-card {
+            padding: 2rem;
+          }
+          .leetcode-code-container {
+            padding: 1.25rem;
+            font-size: 0.85rem;
+          }
           .leetcode-layout {
             grid-template-columns: 2fr 3fr !important;
           }
