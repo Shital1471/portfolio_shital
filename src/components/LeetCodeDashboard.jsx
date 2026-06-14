@@ -24,108 +24,161 @@ const LeetCodeDashboard = () => {
 
   const codeSnippets = {
     twosum: {
-      title: 'Two Sum (TypeScript)',
+      title: 'Two Sum (HashMap Approach)',
       difficulty: 'Easy',
       diffColor: 'var(--neon-green)',
       complexity: 'Time: O(N) | Space: O(N)',
-      desc: 'Given an array of integers, return indices of the two numbers such that they add up to a specific target using a Hash Map for one-pass lookup.',
-      code: `function twoSum(nums: number[], target: number): number[] {
-  const map = new Map<number, number>();
-  
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (map.has(complement)) {
-      return [map.get(complement)!, i];
+      desc: 'Solves the target sum search in a single pass. Utilizes a HashMap to check if the target complement exists for the current number; if not, stores the current number and index for subsequent lookup.',
+      code: `import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+        
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            if (map.containsKey(complement)) {
+                return new int[] { map.get(complement), i };
+            }
+            map.put(nums[i], i);
+        }
+        return new int[] {};
     }
-    map.set(nums[i], i);
-  }
-  return [];
 }`
     },
     reverselist: {
-      title: 'Reverse Linked List (Dart)',
+      title: 'Reverse Linked List (Iterative)',
       difficulty: 'Easy',
       diffColor: 'var(--neon-green)',
       complexity: 'Time: O(N) | Space: O(1)',
-      desc: 'Reverse a singly linked list in-place iteratively by swapping pointers as we traverse the list.',
-      code: `class ListNode {
-  int val;
-  ListNode? next;
-  ListNode(this.val, [this.next]);
-}
-
-ListNode? reverseList(ListNode? head) {
-  ListNode? prev = null;
-  ListNode? curr = head;
-  
-  while (curr != null) {
-    ListNode? nextTemp = curr.next;
-    curr.next = prev;
-    prev = curr;
-    curr = nextTemp;
-  }
-  return prev;
+      desc: 'Reverses a singly linked list in-place. By maintaining pointers for current, previous, and temporary next node references, we re-orient links iteratively without allocating extra heap space.',
+      code: `/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int val) { this.val = val; }
+ * }
+ */
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+        
+        while (curr != null) {
+            ListNode nextTemp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = nextTemp;
+        }
+        return prev;
+    }
 }`
     },
     lrucache: {
-      title: 'LRU Cache Design (Dart)',
+      title: 'LRU Cache Design (Double DLL + HashMap)',
       difficulty: 'Medium',
       diffColor: 'var(--neon-orange)',
-      complexity: 'Time: O(1) | Space: O(N)',
-      desc: 'Design a data structure that follows the constraints of a Least Recently Used (LRU) cache using a Double Linked List and a Hash Map.',
-      code: `class Node {
-  int key, value;
-  Node? prev, next;
-  Node(this.key, this.value);
-}
+      complexity: 'Time: O(1) Operations | Space: O(Capacity)',
+      desc: 'Design of a Least Recently Used (LRU) cache container. Uses a custom Doubly Linked List node struct to achieve O(1) element eviction and promotion, combined with a lookup HashMap.',
+      code: `import java.util.HashMap;
+import java.util.Map;
 
 class LRUCache {
-  final int capacity;
-  final Map<int, Node> map = {};
-  final Node head = Node(0, 0);
-  final Node tail = Node(0, 0);
-
-  LRUCache(this.capacity) {
-    head.next = tail;
-    tail.prev = head;
-  }
-
-  int get(int key) {
-    if (!map.containsKey(key)) return -1;
-    Node node = map[key]!;
-    _remove(node);
-    _insertToHead(node);
-    return node.value;
-  }
-
-  void put(int key, int value) {
-    if (map.containsKey(key)) {
-      Node node = map[key]!;
-      node.value = value;
-      _remove(node);
-      _insertToHead(node);
-    } else {
-      if (map.length >= capacity) {
-        map.remove(tail.prev!.key);
-        _remove(tail.prev!);
-      }
-      Node newNode = Node(key, value);
-      map[key] = newNode;
-      _insertToHead(newNode);
+    class Node {
+        int key, value;
+        Node prev, next;
+        Node(int k, int v) { key = k; value = v; }
     }
-  }
+    
+    private final int capacity;
+    private final Map<Integer, Node> map;
+    private final Node head, tail;
 
-  void _remove(Node node) {
-    node.prev?.next = node.next;
-    node.next?.prev = node.prev;
-  }
+    public LRUCache(int capacity) {
+        this.capacity = capacity;
+        this.map = new HashMap<>();
+        this.head = new Node(0, 0);
+        this.tail = new Node(0, 0);
+        head.next = tail;
+        tail.prev = head;
+    }
 
-  void _insertToHead(Node node) {
-    node.next = head.next;
-    node.next?.prev = node;
-    head.next = node;
-    node.prev = head;
-  }
+    public int get(int key) {
+        if (!map.containsKey(key)) return -1;
+        Node node = map.get(key);
+        remove(node);
+        insertToHead(node);
+        return node.value;
+    }
+
+    public void put(int key, int value) {
+        if (map.containsKey(key)) {
+            Node node = map.get(key);
+            node.value = value;
+            remove(node);
+            insertToHead(node);
+        } else {
+            if (map.size() >= capacity) {
+                map.remove(tail.prev.key);
+                remove(tail.prev);
+            }
+            Node newNode = new Node(key, value);
+            map.put(key, newNode);
+            insertToHead(newNode);
+        }
+    }
+
+    private void remove(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void insertToHead(Node node) {
+        node.next = head.next;
+        node.next.prev = node;
+        head.next = node;
+        node.prev = head;
+    }
+}`
+    },
+    mergeklists: {
+      title: 'Merge k Sorted Lists (Min-Heap / PriorityQueue)',
+      difficulty: 'Hard',
+      diffColor: 'red',
+      complexity: 'Time: O(N log K) | Space: O(K)',
+      desc: 'Merges k sorted linked lists into one sorted list. Uses a Min-Heap (PriorityQueue) to constantly extract the minimum head element across all lists and insert its next node back, maintaining order in O(N log K) time.',
+      code: `import java.util.PriorityQueue;
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int val) { this.val = val; }
+ * }
+ */
+class Solution {
+    public ListNode mergeKLists(ListNode[] lists) {
+        if (lists == null || lists.length == 0) return null;
+        
+        PriorityQueue<ListNode> queue = new PriorityQueue<>((a, b) -> a.val - b.val);
+        for (ListNode node : lists) {
+            if (node != null) queue.add(node);
+        }
+        
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        
+        while (!queue.isEmpty()) {
+            ListNode node = queue.poll();
+            tail.next = node;
+            tail = tail.next;
+            if (node.next != null) queue.add(node.next);
+        }
+        return dummy.next;
+    }
 }`
     }
   };
@@ -139,7 +192,7 @@ class LRUCache {
             A real-time overview of my algorithmic consistency and solved problem distribution on LeetCode. Click below to verify my profile and solved sheets.
           </p>
           <a 
-            href="https://leetcode.com/problemset/" 
+            href="https://leetcode.com/u/Shital_1471/" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="cyber-button"
@@ -179,7 +232,7 @@ class LRUCache {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <svg viewBox="0 0 24 24" width={28} height={28} fill="currentColor" style={{ color: 'var(--neon-orange)', filter: 'drop-shadow(0 0 5px rgba(255,107,0,0.4))' }}><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.073-1.894l-2.73-2.73a1.377 1.377 0 0 0-1.948 0l-2.613 2.613a1.377 1.377 0 0 1-1.948 0l-1.656-1.656a1.377 1.377 0 0 1 0-1.948l5.226-5.226a1.377 1.377 0 0 0 0-1.948L14.444 4.34a1.377 1.377 0 0 0-1.948 0l-2.613 2.613a1.377 1.377 0 0 1-1.948 0l-1.656-1.656a1.377 1.377 0 0 1 0-1.948l2.73-2.73c.433-.433.858-.694 1.282-.876.425-.181.933-.27 1.484-.27z"/></svg>
+                <svg viewBox="0 0 24 24" width={28} height={28} fill="currentColor" style={{ color: 'var(--neon-orange)', filter: 'drop-shadow(0 0 5px rgba(255,107,0,0.4))' }}><path d="M22 14.355c0-.742-.601-1.346-1.343-1.346H11.53c-.347 0-.672.139-.91.385l-6.326 6.4a1.332 1.332 0 0 0-.388.948c0 .742.602 1.346 1.343 1.346h9.125c.348 0 .672-.14.91-.385l-6.326-6.4a1.33 1.33 0 0 0-.388-.948zm-8.835-9.664c0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L3.482 10.13c-.247.249-.387.587-.387.948 0 .742.602 1.346 1.343 1.346h1.07c.348 0 .673-.14.91-.385l6.327-6.4a1.33 1.33 0 0 0 .388-.948zm1.096 1.984c.348 0 .672-.14.91-.385l1.666-1.686c.247-.249.387-.587.387-.948 0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L12.55 4.382c-.246.249-.386.587-.386.948 0 .742.602 1.346 1.343 1.346h1.07z"/></svg>
                 <h3 style={{ fontSize: '1.3rem', color: '#ffffff', fontFamily: 'var(--font-heading)', margin: 0 }}>
                   LeetCode Profile Overview
                 </h3>
@@ -198,17 +251,17 @@ class LRUCache {
               >
                 <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Total Solved</span>
-                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>350+</span>
+                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>921</span>
                 </div>
                 <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Daily Streak</span>
                   <span style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--neon-orange)', fontFamily: 'var(--font-heading)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                    150 <Zap size={20} fill="currentColor" />
+                    158 <Zap size={20} fill="currentColor" />
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Rating Percentile</span>
-                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--neon-cyan)', fontFamily: 'var(--font-heading)' }}>Top 8%</span>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Contest Rating</span>
+                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--neon-cyan)', fontFamily: 'var(--font-heading)' }}>1,535</span>
                 </div>
               </div>
 
@@ -216,31 +269,31 @@ class LRUCache {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'var(--neon-green)', fontWeight: 600 }}>Easy Problems (228 Solved)</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>65%</span>
+                    <span style={{ color: 'var(--neon-green)', fontWeight: 600 }}>Easy Problems (262 Solved)</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>28.4%</span>
                   </div>
                   <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '2px' }}>
-                    <div style={{ height: '100%', width: '65%', background: 'var(--neon-green)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-green)' }} />
+                    <div style={{ height: '100%', width: '28.4%', background: 'var(--neon-green)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-green)' }} />
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'var(--neon-orange)', fontWeight: 600 }}>Medium Problems (104 Solved)</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>30%</span>
+                    <span style={{ color: 'var(--neon-orange)', fontWeight: 600 }}>Medium Problems (503 Solved)</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>54.6%</span>
                   </div>
                   <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '2px' }}>
-                    <div style={{ height: '100%', width: '30%', background: 'var(--neon-orange)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-orange)' }} />
+                    <div style={{ height: '100%', width: '54.6%', background: 'var(--neon-orange)', borderRadius: '2px', boxShadow: '0 0 8px var(--neon-orange)' }} />
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'red', fontWeight: 600 }}>Hard Problems (18 Solved)</span>
-                    <span style={{ color: 'var(--text-secondary)' }}>5%</span>
+                    <span style={{ color: 'red', fontWeight: 600 }}>Hard Problems (156 Solved)</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>17%</span>
                   </div>
                   <div style={{ height: '4px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '2px' }}>
-                    <div style={{ height: '100%', width: '5%', background: 'red', borderRadius: '2px', boxShadow: '0 0 8px red' }} />
+                    <div style={{ height: '100%', width: '17%', background: 'red', borderRadius: '2px', boxShadow: '0 0 8px red' }} />
                   </div>
                 </div>
               </div>
@@ -302,7 +355,7 @@ class LRUCache {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem', color: 'var(--neon-purple)' }}>
               <Code size={20} />
               <h3 style={{ fontSize: '1.2rem', color: '#ffffff', fontFamily: 'var(--font-heading)', margin: 0 }}>
-                Algorithm Solutions
+                Algorithm Solutions (Java)
               </h3>
             </div>
 
@@ -312,19 +365,25 @@ class LRUCache {
                 onClick={() => setActiveTab('twosum')} 
                 className={`tab-btn ${activeTab === 'twosum' ? 'active' : ''}`}
               >
-                Two Sum (TS)
+                Two Sum (Easy)
               </button>
               <button 
                 onClick={() => setActiveTab('reverselist')} 
                 className={`tab-btn ${activeTab === 'reverselist' ? 'active' : ''}`}
               >
-                Reverse List (Dart)
+                Reverse List (Easy)
               </button>
               <button 
                 onClick={() => setActiveTab('lrucache')} 
                 className={`tab-btn ${activeTab === 'lrucache' ? 'active' : ''}`}
               >
-                LRU Cache (Dart)
+                LRU Cache (Med)
+              </button>
+              <button 
+                onClick={() => setActiveTab('mergeklists')} 
+                className={`tab-btn ${activeTab === 'mergeklists' ? 'active' : ''}`}
+              >
+                Merge k Lists (Hard)
               </button>
             </div>
 
