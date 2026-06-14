@@ -85,6 +85,15 @@ const AIAssistant = () => {
 
   const processResponse = (userInput) => {
     const query = userInput.toLowerCase();
+    const cleanQuery = query.trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"");
+    
+    // Exact match rules for small conversational inputs
+    if (cleanQuery === 'ok' || cleanQuery === 'okay' || cleanQuery === 'yup' || cleanQuery === 'yes' || cleanQuery === 'yeah' || cleanQuery === 'sure' || cleanQuery === 'yep') {
+      return `Great! What else can I help you find? You can ask about Shital's **experience**, **skills**, **projects**, **education**, or how to **contact** him.`;
+    }
+    if (cleanQuery === 'no' || cleanQuery === 'nop' || cleanQuery === 'nope') {
+      return `Got it! Let me know if you change your mind. I'm here if you have any questions about Shital's background or work history!`;
+    }
     
     // Keyword Matching Rules
     if (query.includes('experience') || query.includes('work') || query.includes('job') || query.includes('antino') || query.includes('hyiginee') || query.includes('history') || query.includes('employ') || query.includes('career')) {
@@ -108,11 +117,78 @@ const AIAssistant = () => {
     if (query.includes('contact') || query.includes('email') || query.includes('phone') || query.includes('reach') || query.includes('hire') || query.includes('recruit') || query.includes('linkedin') || query.includes('github') || query.includes('social')) {
       return RESUME_KNOWLEDGE.contact;
     }
+    if (query.includes('how do you help') || query.includes('how can you help') || query.includes('what can you do for me') || query.includes('what can you do') || query.includes('what can you help')) {
+      return `I can help you explore Shital's professional background, including his **work experience** (like his role at Antino Labs), his **technical skills** (backend and mobile stacks), **key projects** (such as Horocosmo or POS systems), **education** details, and his **contact details** for hiring!`;
+    }
+    if (query.includes('are you an ai') || query.includes('are you ai') || query.includes('are you human') || query.includes('human assistant')) {
+      return `I am an AI assistant trained on Shital Gupta's professional resume. I'm here to answer any queries about his background and work.`;
+    }
+    if (query.includes('purpose')) {
+      return `My purpose is to act as a virtual assistant for Shital's portfolio, providing visitors and recruiters with instant, accurate details about his skills, experience, and project highlights.`;
+    }
+    if (query.includes('what are you doing') || query.includes('doing right now') || query.includes('what you doing')) {
+      return `Right now, I am running live on Shital's portfolio page, waiting to answer your queries about his development stack, projects, and work history. How can I help you today?`;
+    }
     if (query.includes('who are you') || query.includes('about') || query.includes('summary') || query.includes('profile') || query.includes('shital')) {
       return RESUME_KNOWLEDGE.about;
     }
-    if (query.includes('hello') || query.includes('hi') || query.includes('hey') || query.includes('greetings')) {
-      return `Hello! How can I help you today? You can ask about Shital's work experience, tech stack, key projects, or how to contact him directly.`;
+    if (query.includes('date') || query.includes('day is it')) {
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const now = new Date();
+      return `Today's date is **${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}** (${days[now.getDay()]}).`;
+    }
+    if (query.includes('time') || query.includes('tell me current time') || query.includes('tell current time')) {
+      const now = new Date();
+      let hrs = now.getHours();
+      const mins = now.getMinutes().toString().padStart(2, '0');
+      const ampm = hrs >= 12 ? 'PM' : 'AM';
+      hrs = hrs % 12;
+      hrs = hrs ? hrs : 12; // the hour '0' should be '12'
+      return `The current local time is **${hrs}:${mins} ${ampm}**.`;
+    }
+    if (query.includes('morning')) {
+      return `Good morning ☀️! I hope you're having a great start to your day. How can I help you explore Shital's professional background or projects today?`;
+    }
+    if (query.includes('afternoon')) {
+      return `Good afternoon 🌤️! I hope your day is going well. I'm here to help you review Shital's software experience, skills, and portfolio. What would you like to know?`;
+    }
+    if (query.includes('evening')) {
+      return `Good evening 🌆! I hope you've had a wonderful day. How can I assist you with information about Shital's technical skills or work experience tonight?`;
+    }
+    if (query.includes('night')) {
+      return `Good night 🌙! Sleep well. Feel free to leave any questions about Shital's qualifications here and I'll display them for you.`;
+    }
+    if (query.includes('how are you') || query.includes('how do you do') || query.includes("how's it going") || query.includes("how is it going")) {
+      return `I'm doing fantastic, thank you for asking! I'm ready to help you explore Shital's resume details, certifications, and project work. How are you doing today?`;
+    }
+    if (query.includes('thank') || query.includes('thanks') || query.includes('thx') || query.includes('than yoyu') || query.includes('thank yoyu')) {
+      return `You're very welcome! It's my absolute pleasure to help. Let me know if you want to check his contact details, projects, or work history next!`;
+    }
+    if (query.includes('welcome') || query.includes('welocm')) {
+      return `Thank you! I'm glad to assist. Feel free to ask anything else about Shital's experience, skills, or portfolio.`;
+    }
+    if (query.includes('sorry') || query.includes('apolog')) {
+      return `No need to apologize! I'm just here to guide you through Shital's portfolio details. How else can I assist you today?`;
+    }
+    if (query.includes('bye') || query.includes('goodbye') || query.includes('see you') || query.includes('close') || query.includes('exit')) {
+      return `Goodbye! Thank you for chatting. I'm closing/minimizing the window now. Click the AI Assistant icon anytime if you need me again!`;
+    }
+    
+    // Dynamic Time-Based Greeting checking for basic greeting queries
+    if (query.includes('hello') || query.includes('hi') || query.includes('hey') || query.includes('greetings') || query === 'yo' || query === 'hola') {
+      const hrs = new Date().getHours();
+      let greeting = 'Hello!';
+      if (hrs >= 5 && hrs < 12) {
+        greeting = 'Good morning ☀️';
+      } else if (hrs >= 12 && hrs < 17) {
+        greeting = 'Good afternoon 🌤️';
+      } else if (hrs >= 17 && hrs < 21) {
+        greeting = 'Good evening 🌆';
+      } else {
+        greeting = 'Good evening/night 🌙';
+      }
+      return `${greeting}! How can I help you today? You can ask about Shital's work experience, tech stack, key projects, or how to contact him directly.`;
     }
 
     // Default Fallback
@@ -139,6 +215,14 @@ Alternatively, select one of the quick options below!`;
       const reply = processResponse(text);
       setMessages(prev => [...prev, { sender: 'ai', text: reply }]);
       setIsTyping(false);
+
+      // Auto-minimize window on goodbye/close
+      const lowerText = text.toLowerCase();
+      if (lowerText.includes('bye') || lowerText.includes('goodbye') || lowerText.includes('see you') || lowerText.includes('close') || lowerText.includes('exit')) {
+        setTimeout(() => {
+          setIsOpen(false);
+        }, 2200);
+      }
     }, delay);
   };
 
