@@ -242,7 +242,7 @@ class Solution {
               <div 
                 style={{ 
                   display: 'grid', 
-                  gridTemplateColumns: 'repeat(3, 1fr)', 
+                  gridTemplateColumns: 'repeat(2, 1fr)', 
                   gap: '1rem', 
                   marginBottom: '2rem',
                   borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
@@ -251,18 +251,18 @@ class Solution {
               >
                 <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Total Solved</span>
-                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>921</span>
+                  <span style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>922</span>
                 </div>
                 <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Daily Streak</span>
                   <span style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--neon-orange)', fontFamily: 'var(--font-heading)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                    158 <Zap size={20} fill="currentColor" />
+                    750+ <Zap size={20} fill="currentColor" />
                   </span>
                 </div>
-                <div>
+                {/* <div>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', textTransform: 'uppercase' }}>Contest Rating</span>
                   <span style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--neon-cyan)', fontFamily: 'var(--font-heading)' }}>1,535</span>
-                </div>
+                </div> */}
               </div>
 
               {/* Submissions stats meters */}

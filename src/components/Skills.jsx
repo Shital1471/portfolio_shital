@@ -12,12 +12,12 @@ const Skills = () => {
       color: 'cyan',
       skills: [
         { name: 'TypeScript', level: 90 },
-        { name: 'JavaScript', level: 92 },
+        { name: 'JavaScript', level: 72 },
         { name: 'Dart', level: 95 },
-        { name: 'Kotlin', level: 75 },
-        { name: 'Swift', level: 70 },
         { name: 'Java', level: 78 },
-        { name: 'Python', level: 65 }
+        { name: 'Python', level: 65 },
+        { name: 'Kotlin', level: 55 },
+        { name: 'Swift', level: 40 },
       ]
     },
     {

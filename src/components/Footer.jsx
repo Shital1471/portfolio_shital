@@ -56,7 +56,7 @@ const Footer = () => {
 
         {/* Brand */}
         <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', color: '#ffffff' }}>
-          SHITAL GUPTA // <span className="gradient-text-cyan-purple">FULL STACK DEVELOPER</span>
+          SHITAL GUPTA // <span className="gradient-text-cyan-purple">  SOFTWARE ENGINEER</span>
         </div>
 
         {/* Subtext */}
@@ -70,8 +70,9 @@ const Footer = () => {
             fontFamily: 'var(--font-mono)'
           }}
         >
-          Built from scratch using React, Vite, and custom Vanilla CSS. <br />
-          &copy; {new Date().getFullYear()} Shital Gupta. All rights reserved. // SECURE_ESTABLISHED
+           Building scalable mobile, web, and backend solutions with modern technologies.
+  <br />
+  © {new Date().getFullYear()} Shital Gupta. All rights reserved.
         </div>
       </div>
 

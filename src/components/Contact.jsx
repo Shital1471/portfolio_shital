@@ -107,7 +107,7 @@ const Contact = () => {
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          access_key: 'YOUR_ACCESS_KEY_HERE', // Users can replace this with their Web3Forms key
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_ACCESS_KEY_HERE', // Users can replace this with their Web3Forms key
           name: form.name,
           email: form.email,
           subject: form.subject || 'Portfolio Inquiry',
@@ -179,11 +179,11 @@ const Contact = () => {
     },
     {
       label: 'Resume Document',
-      val: 'Print Resume Sheet (PDF)',
-      link: '#',
+      val: 'View Resume PDF',
+      link: '/Shital_Gupta_Full_Stack_Developer.pdf',
       colorClass: 'resume-amber',
       brandColor: 'rgba(245, 158, 11, 0.4)',
-      isDownload: true,
+      isDownload: false,
       icon: <Download size={20} />
     },
     {

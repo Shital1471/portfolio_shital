@@ -9,6 +9,7 @@ import LeetCodeDashboard from './components/LeetCodeDashboard';
 import ResumeView from './components/ResumeView';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AIAssistant from './components/AIAssistant';
 
 function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -69,6 +70,9 @@ function App() {
         {/* Contact Submission Terminal */}
         <Contact />
       </main>
+
+      {/* Interactive Floating AI Assistant */}
+      <AIAssistant />
 
       {/* Developer Footer coordinates */}
       <Footer />

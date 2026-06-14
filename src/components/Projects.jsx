@@ -299,7 +299,7 @@ const ProjectCard = ({ project, onSelect }) => {
             onClick={() => onSelect(project)}
             className={`spec-sheet-btn ${isFlutter ? "cyan" : "purple"}`}
           >
-            Launch Launch Specs <Info size={14} />
+            Launch Specs <Info size={14} />
           </button>
         </div>
       </div>
@@ -337,7 +337,7 @@ const Projects = () => {
         playStore:
           "https://play.google.com/store/apps/details?id=com.astroarunpandit.horocosmo",
         appStore:
-          "https://apps.apple.com/in/app/horocosmo-astro-arun-pandit/id6477148560",
+          "https://apps.apple.com/us/app/horocosmo-talk-to-astrologer/id6615077083",
       },
       highlights: [
         "Architected real-time chat, audio, and video consultation infrastructure using WebSockets and VideoSDK, contributing to a 50–60% increase in platform revenue.",
@@ -376,7 +376,8 @@ const Projects = () => {
         "Developed a cross-platform Point of Sale (POS) solution for Windows, Android, and iOS with offline-first architecture, high-performance SQLite data management, cloud synchronization, payment integration, and multi-window billing workflows.",
       links: {
         playStore:
-          "https://play.google.com/store/apps/details?id=com.hostbooks.aaharpos",
+          "https://play.google.com/store/apps/details?id=hostbooks.com.neo",
+          appStore:"https://apps.apple.com/in/app/hb-neo/id1645683871"
       },
       highlights: [
         "Design and implemented offline-first POS architecture with SQLite, reducing sync latency by 80% and sustaining continuous cashier operations.",
@@ -388,33 +389,49 @@ const Projects = () => {
       ],
     },
     {
-      id: "prohealth",
-      name: "Pro Health - Doctor Appointment",
-      category: "web-backend",
-      role: "Backend Developer",
-      visibility: "backend",
-      tech: [
-        "NestJS",
-        "TypeScript",
-        "PostgreSQL",
-        "Firebase Cloud Messaging (FCM)",
-        "RazorPay",
-        "REST APIs",
-        "JWT Authentication",
-      ],
-      summary:
-        "Developed a scalable healthcare appointment management platform with practitioner scheduling, payment processing, automated notifications, and real-time appointment lifecycle management.",
-      links: null,
-      highlights: [
-        "Developed and maintained 80% of backend APIs using NestJS and TypeScript for appointment booking, practitioner management, and patient workflows.",
-        "Designed appointment scheduling modules supporting doctor availability, time-slot management, booking validation, and conflict prevention.",
-        "Implemented complete appointment lifecycle management including booking, rescheduling, cancellation, and appointment history tracking.",
-        "Integrated Firebase Cloud Messaging (FCM) to deliver automated notifications for appointment confirmations, reschedules, cancellations, and reminders.",
-        "Built secure Razorpay payment integration for consultation payments and transaction verification.",
-        "Developed PostgreSQL database schemas and optimized query performance for patient, practitioner, and appointment data.",
-        "Implemented authentication, authorization, and secure API access mechanisms.",
-      ],
-    },
+  id: "prohealth",
+  name: "Pro Health - Doctor Appointment",
+  category: "web-backend",
+  role: "Backend Developer",
+  visibility: "backend",
+  tech: [
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "Redis",
+    "Apache Kafka",
+    "Firebase Cloud Messaging (FCM)",
+    "RazorPay",
+    "REST APIs",
+    "JWT Authentication",
+  ],
+  summary:
+    "Developed a scalable healthcare appointment management platform with practitioner scheduling, payment processing, Redis-based caching, Kafka-powered event processing, automated notifications, and real-time appointment lifecycle management.",
+
+  links: null,
+
+  highlights: [
+    "Developed and maintained 80% of backend APIs using NestJS and TypeScript for appointment booking, practitioner management, and patient workflows.",
+
+    "Designed appointment scheduling modules supporting doctor availability, time-slot management, booking validation, and conflict prevention.",
+
+    "Implemented complete appointment lifecycle management including booking, rescheduling, cancellation, and appointment history tracking.",
+
+    "Leveraged Redis caching to improve API response times and reduce database load for frequently accessed practitioner and appointment data.",
+
+    "Utilized Apache Kafka for asynchronous event-driven processing of appointment updates, notification workflows, and background system operations.",
+
+    "Integrated Firebase Cloud Messaging (FCM) to deliver automated notifications for appointment confirmations, reschedules, cancellations, and reminders.",
+
+    "Built secure Razorpay payment integration for consultation payments and transaction verification.",
+
+    "Developed PostgreSQL database schemas and optimized query performance for patient, practitioner, and appointment data.",
+
+    "Implemented authentication, authorization, and secure API access mechanisms using JWT-based authentication.",
+
+    "Collaborated with frontend teams to integrate secure REST APIs and ensure seamless appointment booking experiences."
+  ],
+},
     {
       id: "whitetiger",
       name: "White-Tiger APP (Eluru Police)",
@@ -461,7 +478,10 @@ const Projects = () => {
       ],
       summary:
         "Developed a construction marketplace platform connecting suppliers, contractors, and customers through vendor discovery, project management, and secure payment solutions.",
-      links: null,
+      links: {
+          playStore:"https://play.google.com/store/apps/details?id=com.alstore.ubuild",
+          appStore:"https://apps.apple.com/in/app/ubuild-simplify-construction/id6670595144",
+      },
       highlights: [
         "Led development of 85% of the application and implemented major customer and vendor-facing features.",
         "Built supplier directories, contractor dashboards, portfolio galleries, and project showcase modules.",
@@ -481,7 +501,7 @@ const Projects = () => {
         "Built a blue-collar recruitment platform enabling job seekers to discover opportunities, complete dynamic registrations, and apply through localized experiences.",
       links: {
         playStore:
-          "https://play.google.com/store/apps/details?id=com.kadam.bluecollar",
+          "https://play.google.com/store/apps/details?id=com.kadam.app&hl=en_IN",
       },
       highlights: [
         "Developed dynamic registration workflows where form fields and requirements changed based on selected job categories.",
@@ -508,8 +528,8 @@ const Projects = () => {
         "Developed a complete laundry service ecosystem consisting of customer, delivery partner, and administrative platforms with order tracking, operations management, and multilingual support.",
       links: {
         playStore:
-          "https://play.google.com/store/apps/details?id=com.hyiginee.client",
-        appStore: "https://apps.apple.com/app/hyiginee",
+          "https://play.google.com/store/apps/details?id=com.hyginiee.main&hl=en",
+        appStore: "https://apps.apple.com/in/app/hyginiee-the-laundry-solution/id6504293556",
       },
       highlights: [
         "Designed and implemented 60% of the customer and delivery partner mobile applications using Flutter.",
@@ -626,7 +646,7 @@ const Projects = () => {
                     rel="noopener noreferrer"
                     className="spec-link-btn playstore"
                   >
-                    Google Play Distribution <ExternalLink size={14} />
+                    Google Play <ExternalLink size={14} />
                   </a>
                 )}
                 {selectedProject.links?.appStore && (
@@ -636,7 +656,7 @@ const Projects = () => {
                     rel="noopener noreferrer"
                     className="spec-link-btn appstore"
                   >
-                    Apple Store Certificate <ExternalLink size={14} />
+                    Apple Store  <ExternalLink size={14} />
                   </a>
                 )}
                 {selectedProject.visibility === "internal" && (

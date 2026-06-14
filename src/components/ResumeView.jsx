@@ -2,8 +2,8 @@ import React from 'react';
 import { Download, Award, Shield, CheckCircle, Mail, Phone, MapPin } from 'lucide-react';
 
 const ResumeView = () => {
-  const handlePrint = () => {
-    window.print();
+  const handleOpenPDF = () => {
+    window.open('/Shital_Gupta_Full_Stack_Developer.pdf', '_blank');
   };
 
   const certifications = [
@@ -66,7 +66,7 @@ const ResumeView = () => {
               </p>
               
               <button 
-                onClick={handlePrint} 
+                onClick={handleOpenPDF} 
                 className="cyber-button"
                 style={{ alignSelf: 'flex-start', padding: '0.85rem 2rem', fontSize: '0.95rem' }}
               >

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Mail, Printer, Terminal } from 'lucide-react';
+import { Menu, X, Mail, Printer, Terminal, Download } from 'lucide-react';
 
 const Header = ({ activeSection, setActiveSection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -32,8 +32,8 @@ const Header = ({ activeSection, setActiveSection }) => {
     }
   };
 
-  const handlePrint = () => {
-    window.print();
+  const handleOpenPDF = () => {
+    window.open('/Shital_Gupta_Full_Stack_Developer.pdf', '_blank');
   };
 
   return (
@@ -126,7 +126,7 @@ const Header = ({ activeSection, setActiveSection }) => {
             <Mail size={20} />
           </a>
           <button 
-            onClick={handlePrint}
+            onClick={handleOpenPDF}
             style={{
               background: 'transparent',
               border: '1px solid rgba(255, 255, 255, 0.15)',
@@ -139,10 +139,10 @@ const Header = ({ activeSection, setActiveSection }) => {
               alignItems: 'center',
               justifyContent: 'center'
             }}
-            title="Print Resume"
+            title="View Resume PDF"
             className="print-btn-hover"
           >
-            <Printer size={16} />
+            <Download size={16} />
           </button>
         </div>
 
@@ -217,7 +217,7 @@ const Header = ({ activeSection, setActiveSection }) => {
               <Mail size={22} />
             </a>
             <button 
-              onClick={handlePrint}
+              onClick={handleOpenPDF}
               style={{
                 background: 'transparent',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
@@ -232,7 +232,7 @@ const Header = ({ activeSection, setActiveSection }) => {
                 fontSize: '0.85rem'
               }}
             >
-              <Printer size={16} /> PRINT RESUME
+              <Download size={16} /> VIEW RESUME PDF
             </button>
           </div>
         </div>

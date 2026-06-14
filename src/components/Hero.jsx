@@ -236,7 +236,7 @@ const Hero = ({ setActiveSection }) => {
             <div style={{ color: 'var(--neon-purple)', display: 'flex', justifyContent: 'center', marginBottom: '0.5rem' }}>
               <Cpu size={24} />
             </div>
-            <h3 style={{ fontSize: '1.85rem', color: '#ffffff', fontFamily: 'var(--font-heading)' }}>10+ Apps</h3>
+            <h3 style={{ fontSize: '1.85rem', color: '#ffffff', fontFamily: 'var(--font-heading)' }}>7+ Apps</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Shipped to Play/App Store
             </p>
@@ -278,7 +278,7 @@ const Hero = ({ setActiveSection }) => {
             <div style={{ color: 'var(--neon-orange)', display: 'flex', justifyContent: 'center', marginBottom: '0.5rem' }}>
               <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor"><path d="M22 14.355c0-.742-.601-1.346-1.343-1.346H11.53c-.347 0-.672.139-.91.385l-6.326 6.4a1.332 1.332 0 0 0-.388.948c0 .742.602 1.346 1.343 1.346h9.125c.348 0 .672-.14.91-.385l-6.326-6.4a1.33 1.33 0 0 0-.388-.948zm-8.835-9.664c0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L3.482 10.13c-.247.249-.387.587-.387.948 0 .742.602 1.346 1.343 1.346h1.07c.348 0 .673-.14.91-.385l6.327-6.4a1.33 1.33 0 0 0 .388-.948zm1.096 1.984c.348 0 .672-.14.91-.385l1.666-1.686c.247-.249.387-.587.387-.948 0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L12.55 4.382c-.246.249-.386.587-.386.948 0 .742.602 1.346 1.343 1.346h1.07z"/></svg>
             </div>
-            <h3 style={{ fontSize: '1.85rem', color: '#ffffff', fontFamily: 'var(--font-heading)' }}>158 Days</h3>
+            <h3 style={{ fontSize: '1.85rem', color: '#ffffff', fontFamily: 'var(--font-heading)' }}>750+ Days</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               LeetCode Streak // 920+ Solved
             </p>
