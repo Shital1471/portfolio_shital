@@ -141,7 +141,7 @@ const Contact = () => {
     {
       label: 'GitHub Portal',
       val: 'github.com/Shital147',
-      link: 'https://github.com/Shital147',
+      link: 'https://github.com/Shital1471',
       colorClass: 'github-indigo',
       brandColor: 'rgba(99, 102, 241, 0.4)',
       icon: (
