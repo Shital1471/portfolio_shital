@@ -66,7 +66,9 @@ const ProjectCard = ({ project, onSelect }) => {
             <span className="dot red"></span>
             <span className="dot yellow"></span>
             <span className="dot green"></span>
-            <div className="browser-address">https://api.prohealth.com/v1</div>
+            <div className="browser-address">
+              {project.id === "prohealth" ? "https://api.prohealth.com/v1" : "https://aichat.shital.dev"}
+            </div>
           </div>
           <div className="browser-body">
             {renderBrowserAppScreen(project.id)}
@@ -200,32 +202,63 @@ const ProjectCard = ({ project, onSelect }) => {
   };
 
   const renderBrowserAppScreen = (id) => {
-    return (
-      <div className="browser-app-content prohealth-screen">
-        <div className="dashboard-metrics">
-          <div className="metric-box">
-            <span className="metric-label">API REQUESTS</span>
-            <span className="metric-val">1.2M/day</span>
+    if (id === "prohealth") {
+      return (
+        <div className="browser-app-content prohealth-screen">
+          <div className="dashboard-metrics">
+            <div className="metric-box">
+              <span className="metric-label">API REQUESTS</span>
+              <span className="metric-val">1.2M/day</span>
+            </div>
+            <div className="metric-box">
+              <span className="metric-label">LATENCY</span>
+              <span className="metric-val text-green">14ms</span>
+            </div>
           </div>
-          <div className="metric-box">
-            <span className="metric-label">LATENCY</span>
-            <span className="metric-val text-green">14ms</span>
+          <div className="endpoint-list">
+            <div className="endpoint-item GET">
+              <span className="method">GET</span>
+              <span className="path">/api/v1/doctors</span>
+              <span className="status">200</span>
+            </div>
+            <div className="endpoint-item POST">
+              <span className="method">POST</span>
+              <span className="path">/api/v1/booking</span>
+              <span className="status">201</span>
+            </div>
           </div>
         </div>
-        <div className="endpoint-list">
-          <div className="endpoint-item GET">
-            <span className="method">GET</span>
-            <span className="path">/api/v1/doctors</span>
-            <span className="status">200</span>
+      );
+    } else {
+      return (
+        <div className="browser-app-content aichatbot-screen">
+          <div className="dashboard-metrics">
+            <div className="metric-box">
+              <span className="metric-label">ACTIVE AGENTS</span>
+              <span className="metric-val">4 Nodes</span>
+            </div>
+            <div className="metric-box">
+              <span className="metric-label">RAG RESPONSE</span>
+              <span className="metric-val text-green">8ms</span>
+            </div>
           </div>
-          <div className="endpoint-item POST">
-            <span className="method">POST</span>
-            <span className="path">/api/v1/booking</span>
-            <span className="status">201</span>
+          <div className="chatbot-mockup-body">
+            <div className="mockup-chat-column">
+              <div className="chat-msg user">Write a button</div>
+              <div className="chat-msg bot">Done! Rendering...</div>
+            </div>
+            <div className="mockup-artifact-column">
+              <div className="artifact-header">
+                <span className="artifact-title">Artifact: Button</span>
+              </div>
+              <div className="artifact-preview">
+                <div className="preview-btn">Interactive</div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    );
+      );
+    }
   };
 
   // Styling attributes for card 3D tilt transformation
@@ -312,6 +345,49 @@ const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projectsData = [
+    {
+      id: "aichatbot",
+      name: "AI Chat Agent Orchestrator",
+      category: "web-backend",
+      role: "Full Stack & AI Developer",
+      tech: [
+        "Node.js",
+        "Express",
+        "LangGraph",
+        "LangChain",
+        "React 19",
+        "Vite",
+        "Tailwind CSS v4",
+        "Qdrant Vector DB",
+        "MongoDB",
+        "Mongoose",
+        "Redis",
+        "Docker",
+        "AWS ECS",
+        "AWS ECR",
+        "Amazon S3",
+        "CloudFront CDN",
+        "Razorpay API",
+        "Firebase SDK",
+        "Gemini API",
+        "Groq",
+        "OpenRouter",
+        "GitHub Actions",
+      ],
+      summary:
+        "Engineered a scalable microservices-based AI Chatbot platform featuring stateful multi-agent workflows, an interactive React 19 UI with a custom live-rendering 'Artifacts' panel, and fully automated AWS container deployment.",
+      links: null,
+      highlights: [
+        "Microservices Architecture: Engineered a highly scalable microservice backend using Node.js and Express, orchestrating four dedicated services (Auth, Chat, Agent, Billing) behind a custom API Gateway proxy.",
+        "Stateful AI Orchestration: Developed complex, stateful agentic workflows using LangGraph and LangChain, integrating LLM providers (Gemini, Groq, OpenRouter) with Qdrant Vector DB for advanced Retrieval-Augmented Generation (RAG).",
+        "Modern Frontend Development: Designed and built an interactive conversational UI with React 19, Vite, and Tailwind CSS v4, featuring a custom Claude-like 'Artifacts' panel for live rendering of generated HTML/CSS/JS components.",
+        "Docker Containerization: Containerized backend services using Docker, ensuring environment consistency and dependency isolation across development, staging, and production environments.",
+        "AWS ECS & ECR Deployment: Configured automated GitHub Actions CI/CD workflows to build, tag, and push Docker images to Amazon ECR (Elastic Container Registry) and deploy them to Amazon ECS (Elastic Container Service) tasks.",
+        "S3 & CloudFront CDN Hosting: Deployed the compiled React frontend application to Amazon S3 fronted by Amazon CloudFront for secure, low-latency global content delivery, incorporating automated cache invalidations on updates.",
+        "Database & Caching Systems: Designed data models in MongoDB (using Mongoose ODM) to handle complex user data, and integrated a Redis caching layer via ioredis to optimize performance and handle session states.",
+        "Payment & Auth Integrations: Embedded Razorpay API workflows for secure subscription checkout plans, alongside multi-service identity verification utilizing Firebase Admin SDK.",
+      ],
+    },
     {
       id: "horocosmo",
       name: "Horocosmo (Astro Arun Pandit)",
@@ -1403,6 +1479,96 @@ const Projects = () => {
           color: var(--neon-green);
           padding: 0 3px;
           border-radius: 2px;
+        }
+
+        /* AI Chatbot Mockup Styles */
+        .aichatbot-screen {
+          background: #06060c;
+        }
+        .chatbot-mockup-body {
+          display: grid;
+          grid-template-columns: 1.2fr 0.8fr;
+          gap: 6px;
+          flex-grow: 1;
+          height: calc(100% - 32px);
+          overflow: hidden;
+          margin-top: 2px;
+        }
+        .mockup-chat-column {
+          background: rgba(255, 255, 255, 0.02);
+          border: 1px solid rgba(255, 255, 255, 0.04);
+          border-radius: 4px;
+          padding: 4px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          justify-content: flex-end;
+          min-width: 0;
+        }
+        .chat-msg {
+          font-size: 5px;
+          padding: 3px 5px;
+          border-radius: 4px;
+          max-width: 90%;
+          line-height: 1.2;
+          word-break: break-word;
+        }
+        .chat-msg.user {
+          background: rgba(0, 240, 255, 0.1);
+          color: var(--neon-cyan);
+          align-self: flex-end;
+        }
+        .chat-msg.bot {
+          background: rgba(189, 0, 255, 0.1);
+          color: var(--neon-purple);
+          align-self: flex-start;
+        }
+        .mockup-artifact-column {
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(189, 0, 255, 0.2);
+          border-radius: 4px;
+          padding: 4px;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          min-width: 0;
+        }
+        .artifact-header {
+          display: flex;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+          padding-bottom: 2px;
+        }
+        .artifact-title {
+          font-size: 4.5px;
+          font-weight: bold;
+          color: var(--neon-purple);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .artifact-preview {
+          flex-grow: 1;
+          background: #020205;
+          border-radius: 3px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          overflow: hidden;
+        }
+        .preview-btn {
+          font-size: 4px;
+          background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+          color: #ffffff;
+          padding: 2px 5px;
+          border-radius: 3px;
+          font-weight: bold;
+          animation: pulse-slow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.8; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.05); }
         }
 
         /* Card descriptions and text styling */

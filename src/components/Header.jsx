@@ -119,8 +119,8 @@ const Header = ({ activeSection, setActiveSection }) => {
           <a href="https://linkedin.com/in/shital-gupta-a96b36251" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)', transition: 'var(--transition-fast)' }} className="social-icon-hover">
             <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
           </a>
-          <a href="https://leetcode.com/u/Shital_1471/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)', transition: 'var(--transition-fast)' }} className="social-icon-hover" title="LeetCode Profile">
-            <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor"><path d="M22 14.355c0-.742-.601-1.346-1.343-1.346H11.53c-.347 0-.672.139-.91.385l-6.326 6.4a1.332 1.332 0 0 0-.388.948c0 .742.602 1.346 1.343 1.346h9.125c.348 0 .672-.14.91-.385l6.326-6.4a1.33 1.33 0 0 0 .388-.948zm-8.835-9.664c0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L3.482 10.13c-.247.249-.387.587-.387.948 0 .742.602 1.346 1.343 1.346h1.07c.348 0 .673-.14.91-.385l6.327-6.4a1.33 1.33 0 0 0 .388-.948zm1.096 1.984c.348 0 .672-.14.91-.385l1.666-1.686c.247-.249.387-.587.387-.948 0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L12.55 4.382c-.246.249-.386.587-.386.948 0 .742.602 1.346 1.343 1.346h1.07z"/></svg>
+          <a href="https://leetcode.com/u/Shital_1471/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)', transition: 'var(--transition-fast)', display: 'flex', alignItems: 'center' }} className="social-icon-hover" title="LeetCode Profile">
+            <img src="/leetcode.png" alt="LeetCode" style={{ width: '18px', height: '18px', objectFit: 'contain' }} />
           </a>
           <a href="mailto:guptashital204@gmail.com" style={{ color: 'var(--text-secondary)', transition: 'var(--transition-fast)' }} className="social-icon-hover">
             <Mail size={20} />
@@ -210,8 +210,8 @@ const Header = ({ activeSection, setActiveSection }) => {
             <a href="https://linkedin.com/in/shital-gupta-a96b36251" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)' }}>
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
             </a>
-            <a href="https://leetcode.com/u/Shital_1471/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)' }} title="LeetCode Profile">
-              <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor"><path d="M22 14.355c0-.742-.601-1.346-1.343-1.346H11.53c-.347 0-.672.139-.91.385l-6.326 6.4a1.332 1.332 0 0 0-.388.948c0 .742.602 1.346 1.343 1.346h9.125c.348 0 .672-.14.91-.385l6.326-6.4a1.33 1.33 0 0 0 .388-.948zm-8.835-9.664c0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L3.482 10.13c-.247.249-.387.587-.387.948 0 .742.602 1.346 1.343 1.346h1.07c.348 0 .673-.14.91-.385l6.327-6.4a1.33 1.33 0 0 0 .388-.948zm1.096 1.984c.348 0 .672-.14.91-.385l1.666-1.686c.247-.249.387-.587.387-.948 0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L12.55 4.382c-.246.249-.386.587-.386.948 0 .742.602 1.346 1.343 1.346h1.07z"/></svg>
+            <a href="https://leetcode.com/u/Shital_1471/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-secondary)', display: 'flex', alignItems: 'center' }} title="LeetCode Profile">
+              <img src="/leetcode.png" alt="LeetCode" style={{ width: '20px', height: '20px', objectFit: 'contain' }} />
             </a>
             <a href="mailto:guptashital204@gmail.com" style={{ color: 'var(--text-secondary)' }}>
               <Mail size={22} />

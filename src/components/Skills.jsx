@@ -28,6 +28,7 @@ const Skills = () => {
       skills: [
         { name: 'Flutter & Dart SDK', level: 95 },
         { name: 'React.js', level: 85 },
+        { name: 'Tailwind CSS v4', level: 80 },
         { name: 'Cross-Platform Dev', level: 92 },
         { name: 'Method Channels (Android/iOS)', level: 88 },
         { name: 'Deep Linking', level: 85 }
@@ -68,7 +69,9 @@ const Skills = () => {
       skills: [
         { name: 'PostgreSQL', level: 85 },
         { name: 'SQLite', level: 90 },
-        { name: 'MongoDB', level: 82 }
+        { name: 'MongoDB', level: 82 },
+        { name: 'Redis (ioredis)', level: 80 },
+        { name: 'Qdrant Vector DB', level: 78 }
       ]
     },
     {
@@ -78,6 +81,7 @@ const Skills = () => {
       color: 'purple',
       skills: [
         { name: 'Docker', level: 75 },
+        { name: 'AWS (ECS/ECR/S3/CloudFront)', level: 82 },
         { name: 'Git & GitHub', level: 92 },
         { name: 'CI/CD Pipelines', level: 80 },
         { name: 'Firebase (Crashlytics, Analytics)', level: 90 },
@@ -103,6 +107,7 @@ const Skills = () => {
       icon: <BrainCircuit size={20} />,
       color: 'purple',
       skills: [
+        { name: 'LangGraph & LangChain (Agentic RAG)', level: 85 },
         { name: 'GitHub Copilot', level: 95 },
         { name: 'ChatGPT & Claude API', level: 90 },
         { name: 'Cursor IDE Specialist', level: 95 }

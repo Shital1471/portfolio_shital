@@ -183,11 +183,11 @@ const ResumeView = () => {
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '9.5pt', color: '#222222' }}>
               <div><strong>Languages:</strong> TypeScript, JavaScript, Dart, Kotlin, Swift, Java, Python</div>
-              <div><strong>Backend:</strong> NestJS, Node.js, Express.js, REST APIs, WebSockets, JWT Authentication, FCM</div>
-              <div><strong>Frontend / Mobile:</strong> Flutter, ReactJS, Cross-Platform App Development, Method Channels, Deep Linking</div>
+              <div><strong>Backend:</strong> NestJS, Node.js, Express.js, LangGraph, LangChain, REST APIs, WebSockets, JWT, FCM</div>
+              <div><strong>Frontend / Mobile:</strong> Flutter, ReactJS, Tailwind CSS v4, Cross-Platform App Development, Method Channels, Deep Linking</div>
               <div><strong>State Management / Architecture:</strong> BLoC, Riverpod, GetX, Provider, MVC, Clean Architecture</div>
-              <div><strong>Databases:</strong> PostgreSQL, SQLite, MongoDB</div>
-              <div><strong>DevOps & Tools:</strong> Docker, Git, GitHub, CI/CD, Firebase (Crashlytics, Analytics, Remote Config), Jira</div>
+              <div><strong>Databases:</strong> PostgreSQL, SQLite, MongoDB, Redis, Qdrant (Vector DB)</div>
+              <div><strong>DevOps & Tools:</strong> Docker, AWS (ECS/ECR/S3/CloudFront), Git, GitHub, CI/CD, Firebase, Jira</div>
               <div><strong>Integrations:</strong> RazorPay, PhonePe, Cashfree, CleverTap, UrbanPiper, VideoSDK</div>
             </div>
           </div>
@@ -242,6 +242,16 @@ const ResumeView = () => {
               Key Projects
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '10pt', color: '#000000' }}>
+                  <span>AI Chat Agent Orchestrator</span>
+                  <span style={{ fontWeight: 'normal', fontSize: '8.5pt', fontFamily: 'monospace' }}>Node.js, LangGraph, React 19, Qdrant, MongoDB, Redis, Docker, AWS ECS/S3</span>
+                </div>
+                <p style={{ fontSize: '9.5pt', color: '#222222', lineHeight: '1.4', margin: '3px 0 0' }}>
+                  Engineered a microservice AI Chatbot using LangGraph/LangChain agentic workflows, Qdrant Vector DB, and a React 19 frontend with a live 'Artifacts' HTML/CSS/JS preview panel. Containerized with Docker and deployed via GitHub Actions on AWS ECS, S3, and CloudFront.
+                </p>
+              </div>
+
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '10pt', color: '#000000' }}>
                   <span>Pro Health – Doctor Appointment</span>

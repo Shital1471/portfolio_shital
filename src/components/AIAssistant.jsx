@@ -24,21 +24,26 @@ He is based in Gurugram, India, and is open to remote or on-site roles.`,
 
   skills: `Shital's technical stack is modern and extensive:
 - **Languages**: TypeScript, JavaScript, Dart, Kotlin, Swift, Java, Python
-- **Backend / APIs**: NestJS, Node.js, Express.js, REST APIs, WebSockets, JWT Authentication, FCM (Firebase Cloud Messaging)
-- **Mobile / Frontend**: Flutter, ReactJS, Method Channels, Deep Linking, React Native
+- **Backend / APIs**: NestJS, Node.js, Express.js, LangGraph, LangChain, REST APIs, WebSockets, JWT, FCM
+- **Mobile / Frontend**: Flutter, ReactJS, Tailwind CSS v4, Method Channels, Deep Linking, React Native
 - **State Management**: BLoC, Riverpod, GetX, Provider, Redux
-- **Databases**: PostgreSQL, SQLite, MongoDB, Redis
-- **DevOps & Tools**: Docker, Git/GitHub, CI/CD Pipelines, Firebase (Crashlytics, Remote Config, Analytics), Jira
+- **Databases**: PostgreSQL, SQLite, MongoDB, Redis, Qdrant (Vector DB)
+- **DevOps & Tools**: Docker, AWS (ECS/ECR/S3/CloudFront), Git/GitHub, CI/CD Pipelines, Firebase, Jira
 - **Payment & SDK Integrations**: RazorPay POS, PhonePe, Cashfree, CleverTap, UrbanPiper, VideoSDK`,
 
   projects: `Here are Shital's key projects:
-1. **Horocosmo – Astro Arun Pandit** (*Flutter, BLoC, WebSockets, VideoSDK*)
+1. **AI Chat Agent Orchestrator** (*Node.js, Express, LangGraph, React 19, Qdrant, Docker, AWS ECS*)
+   - Engineered highly scalable Node.js microservices backend (Auth, Chat, Agent, Billing) and custom API Gateway.
+   - Developed stateful multi-agent workflows using LangGraph and LangChain with Qdrant Vector DB for advanced RAG.
+   - Built conversational UI with React 19, Vite, and Tailwind CSS v4 featuring a Claude-like "Artifacts" live panel.
+   - Containerized with Docker and deployed via GitHub Actions CI/CD to AWS ECS/ECR, S3, and CloudFront.
+2. **Horocosmo – Astro Arun Pandit** (*Flutter, BLoC, WebSockets, VideoSDK*)
    - Built real-time consulting audio/video call and chat infrastructure, driving a +50-60% revenue increase.
    - Engineered native background services via Method Channels. The app has over 10L+ (1 Million) downloads!
-2. **Pro Health – Doctor Appointment** (*NestJS, TypeScript, PostgreSQL, FCM, RazorPay*)
+3. **Pro Health – Doctor Appointment** (*NestJS, TypeScript, PostgreSQL, FCM, RazorPay*)
    - Developed 80% of backend APIs for doctor scheduling, appointments, booking, and rescheduling.
    - Integrated RazorPay payment gateways and real-time push notifications.
-3. **HostBooks – POS System** (*Flutter, SQLite, GetX, RazorPay POS, UrbanPiper*)
+4. **HostBooks – POS System** (*Flutter, SQLite, GetX, RazorPay POS, UrbanPiper*)
    - Architected local SQLite offline schema database, cutting transactions synchronization time by 80%.
    - Integrated hardware POS payment terminals via custom SDK bridges and synced food delivery feeds.`,
 
@@ -99,10 +104,10 @@ const AIAssistant = () => {
     if (query.includes('experience') || query.includes('work') || query.includes('job') || query.includes('antino') || query.includes('hyiginee') || query.includes('history') || query.includes('employ') || query.includes('career')) {
       return RESUME_KNOWLEDGE.experience;
     }
-    if (query.includes('skill') || query.includes('tech') || query.includes('language') || query.includes('backend') || query.includes('frontend') || query.includes('stack') || query.includes('database') || query.includes('framework') || query.includes('nest') || query.includes('node') || query.includes('flutter') || query.includes('react')) {
+    if (query.includes('skill') || query.includes('tech') || query.includes('language') || query.includes('backend') || query.includes('frontend') || query.includes('stack') || query.includes('database') || query.includes('framework') || query.includes('nest') || query.includes('node') || query.includes('flutter') || query.includes('react') || query.includes('langgraph') || query.includes('langchain') || query.includes('qdrant') || query.includes('tailwind')) {
       return RESUME_KNOWLEDGE.skills;
     }
-    if (query.includes('project') || query.includes('app') || query.includes('horocosmo') || query.includes('pro health') || query.includes('hostbooks') || query.includes('build') || query.includes('develop')) {
+    if (query.includes('project') || query.includes('app') || query.includes('horocosmo') || query.includes('pro health') || query.includes('hostbooks') || query.includes('build') || query.includes('develop') || query.includes('chatbot') || query.includes('ai-chat') || query.includes('agent')) {
       return RESUME_KNOWLEDGE.projects;
     }
     if (query.includes('education') || query.includes('college') || query.includes('university') || query.includes('mca') || query.includes('bsc') || query.includes('vit') || query.includes('degree') || query.includes('study')) {
@@ -118,7 +123,7 @@ const AIAssistant = () => {
       return RESUME_KNOWLEDGE.contact;
     }
     if (query.includes('how do you help') || query.includes('how can you help') || query.includes('what can you do for me') || query.includes('what can you do') || query.includes('what can you help')) {
-      return `I can help you explore Shital's professional background, including his **work experience** (like his role at Antino Labs), his **technical skills** (backend and mobile stacks), **key projects** (such as Horocosmo or POS systems), **education** details, and his **contact details** for hiring!`;
+      return `I can help you explore Shital's professional background, including his **work experience** (like his role at Antino Labs), his **technical skills** (backend and mobile stacks), **key projects** (such as the AI Chat Agent or Horocosmo), **education** details, and his **contact details** for hiring!`;
     }
     if (query.includes('are you an ai') || query.includes('are you ai') || query.includes('are you human') || query.includes('human assistant')) {
       return `I am an AI assistant trained on Shital Gupta's professional resume. I'm here to answer any queries about his background and work.`;

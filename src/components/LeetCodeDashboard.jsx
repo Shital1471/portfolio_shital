@@ -242,7 +242,7 @@ class Solution {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                <svg viewBox="0 0 24 24" width={28} height={28} fill="currentColor" style={{ color: 'var(--neon-orange)', filter: 'drop-shadow(0 0 5px rgba(255,107,0,0.4))' }}><path d="M22 14.355c0-.742-.601-1.346-1.343-1.346H11.53c-.347 0-.672.139-.91.385l-6.326 6.4a1.332 1.332 0 0 0-.388.948c0 .742.602 1.346 1.343 1.346h9.125c.348 0 .672-.14.91-.385l-6.326-6.4a1.33 1.33 0 0 0-.388-.948zm-8.835-9.664c0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L3.482 10.13c-.247.249-.387.587-.387.948 0 .742.602 1.346 1.343 1.346h1.07c.348 0 .673-.14.91-.385l6.327-6.4a1.33 1.33 0 0 0 .388-.948zm1.096 1.984c.348 0 .672-.14.91-.385l1.666-1.686c.247-.249.387-.587.387-.948 0-.742-.602-1.346-1.343-1.346h-1.07a1.336 1.336 0 0 0-.949.388L12.55 4.382c-.246.249-.386.587-.386.948 0 .742.602 1.346 1.343 1.346h1.07z"/></svg>
+                <img src="/leetcode.png" alt="LeetCode" style={{ width: '28px', height: '28px', objectFit: 'contain', filter: 'drop-shadow(0 0 5px rgba(255,107,0,0.4))' }} />
                 <h3 style={{ fontSize: '1.3rem', color: '#ffffff', fontFamily: 'var(--font-heading)', margin: 0 }}>
                   LeetCode Profile Overview
                 </h3>
